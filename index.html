@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colonial India: From Golden Bird to British Rule</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #8b5a2b;
+            --primary-dark: #6c451c;
+            --secondary: #d9b38c;
+            --light: #f5e9d7;
+            --dark: #3c2f2f;
+            --text: #555;
+            --white: #ffffff;
+            --success: #4caf50;
+            --danger: #f44336;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--light);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            margin-left: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: var(--light);
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Mobile Navigation */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 101;
+        }
+        
+        .mobile-menu-btn span {
+            width: 30px;
+            height: 3px;
+            background: var(--light);
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            padding: 80px 20px 20px;
+            z-index: 99;
+            transition: right 0.3s ease-in-out;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mobile-nav.open {
+            right: 0;
+        }
+        
+        .mobile-nav ul {
+            list-style: none;
+        }
+        
+        .mobile-nav ul li {
+            margin-bottom: 20px;
+        }
+        
+        .mobile-nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.3rem;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .mobile-nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 98;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1625472603517-1b0dc72846ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            margin: 50px 0;
+        }
+        
+        .content-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .content-card p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* Historical Documents Section */
+        .documents-container {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .document-card {
+            background: var(--light);
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .document-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .document-content {
+            font-style: italic;
+            line-height: 1.8;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .document-content::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .document-info {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: var(--primary-dark);
+            font-style: normal;
+        }
+        
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .quiz-options {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-options li {
+            padding: 15px;
+            background: var(--light);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quiz-options li:hover {
+            background: var(--secondary);
+        }
+        
+        .quiz-options li.selected {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .quiz-result {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        /* Timeline Section */
+        .timeline {
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            width: 50%;
+            padding: 20px 40px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -20px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -20px;
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-date {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* Game Section */
+        .game-container {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        
+        .game-card {
+            height: 100px;
+            background: var(--primary);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .game-card.flipped {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: var(--light);
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-content p {
+            margin: 10px 0;
+        }
+        
+        .social-icons {
+            margin: 20px 0;
+        }
+        
+        .social-icons a {
+            color: var(--light);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h2 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 10px 15px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 20px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-content::before {
+                left: -20px !important;
+                right: auto !important;
+            }
+            
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                position: absolute;
+                right: 20px;
+                top: 25px;
+            }
+            
+            .header-content {
+                flex-direction: row;
+                justify-content: center;
+                position: relative;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-feather logo-icon"></i>
+                    <h1>Colonial India History</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Golden Bird</a></li>
+                        <li><a href="#">European Contact</a></li>
+                        <li><a href="#">British Rule</a></li>
+                        <li><a href="#">Documents</a></li>
+                        <li><a href="#">Quiz</a></li>
+                    </ul>
+                </nav>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-nav" id="mobile-nav">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Golden Bird</a></li>
+            <li><a href="#">European Contact</a></li>
+            <li><a href="#">British Rule</a></li>
+            <li><a href="#">Documents</a></li>
+            <li><a href="#">Quiz</a></li>
+        </ul>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h2>India: From Golden Bird to British Colony</h2>
+            <p>Explore India's rich history and its transformation under European influence</p>
+            <a href="#documents" class="btn">Historical Documents</a>
+        </div>
+    </section>
+    
+    <section class="container content-section">
+        <h2 class="section-title">India - The Golden Bird</h2>
+        
+        <div class="content-card">
+            <h3>Wealth and Prosperity</h3>
+            <p>Before European colonization, India was one of the world's richest countries, accounting for about 25% of global GDP. It was known as the "Golden Bird" (Sone ki Chidiya) due to its immense wealth, prosperous agriculture, and advanced textile industry.</p>
+            <p>India was famous for its cotton textiles, silk, spices, indigo, and precious stones. The country had a flourishing trade with the Roman Empire, Southeast Asia, and the Middle East.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3>Cultural and Scientific Advancements</h3>
+            <p>Ancient India made significant contributions to mathematics (including the concept of zero), astronomy, medicine (Ayurveda), and philosophy. Universities like Nalanda and Takshashila attracted students from across Asia.</p>
+            <p>The architectural marvels such as temples, palaces, and stepwells demonstrated advanced engineering skills. The social structure, though complex with the caste system, supported various arts and crafts.</p>
+        </div>
+    </section>
+    
+    <section class="container content-section">
+        <h2 class="section-title">European Contact with India</h2>
+        
+        <div class="content-card">
+            <h3>Portuguese Exploration</h3>
+            <p>Vasco da Gama's arrival in Calicut in 1498 marked the beginning of European colonial era in India. The Portuguese established their first fort in Cochin (1503) and later captured Goa (1510), which became their capital.</p>
+            <p>They dominated the spice trade and established a naval supremacy in the Indian Ocean for most of the 16th century.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3>Dutch, French, and British Entry</h3>
+            <p>The Dutch East India Company began trading in India in the early 17th century, primarily focusing on spices. The French established their presence in the 1660s with factories in Surat, Masulipatnam, and Pondicherry.</p>
+            <p>The British East India Company arrived in Surat in 1608 and established its first factory there in 1613. They received permission from Jahangir to trade and gradually expanded their influence.</p>
+        </div>
+        
+        <div class="content-card">
+            <h3>Battle for Supremacy</h3>
+            <p>The decline of the Mughal Empire in the early 18th century created a power vacuum that European companies exploited. The British and French became the main competitors, fighting several wars (Carnatic Wars) in South India.</p>
+            <p>Robert Clive's victory at the Battle of Plassey (1757) marked the beginning of British political dominance in India. The British gradually eliminated their European rivals and local opposition to establish control.</p>
+        </div>
+    </section>
+    
+    <section class="container">
+        <h2 class="section-title">Historical Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">1498</span>
+                    <h3>Vasco da Gama reaches India</h3>
+                    <p>Portuguese explorer Vasco da Gama arrives in Calicut, opening the sea route from Europe to India.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">1600</span>
+                    <h3>British East India Company formed</h3>
+                    <p>Queen Elizabeth I grants a charter to the East India Company for trade with the East Indies.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">1615</span>
+                    <h3>British Embassy to Mughals</h3>
+                    <p>Sir Thomas Roe arrives as ambassador to Jahangir's court, securing trading rights for the British.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">1757</span>
+                    <h3>Battle of Plassey</h3>
+                    <p>Robert Clive defeats Siraj-ud-Daulah, beginning British political control in India.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">1765</span>
+                    <h3>Diwani of Bengal</h3>
+                    <p>The Mughal emperor grants the East India Company the right to collect revenue in Bengal, Bihar, and Orissa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container content-section" id="documents">
+        <h2 class="section-title">Historical Documents</h2>
+        
+        <div class="documents-container">
+            <div class="document-card">
+                <h4>Robert Clive's Letter to William Pitt (1759)</h4>
+                <div class="document-content">
+                    <p>I have the pleasure to acquaint you that the late revolution in Bengal has been attended with several happy consequences to the Company... The riches of this country now lie open to the first invaders. The Nabob is a weak, cruel, and indolent prince, and his ministers are mostly corrupt...</p>
+                    
+                    <p>We have at last arrived at that critical period which I have long foreseen, I mean that period which renders it necessary for us to determine whether we can, or shall, take the whole to ourselves... The trading part of the nation ought certainly to be desirous of this event, and the nation in general can scarce avoid wishing it, when they consider how great an accession of wealth and power these provinces would bring them.</p>
+                    
+                    <p>I flatter myself I have made it pretty clear to you that there will be little or no difficulty in obtaining the absolute possession of these rich kingdoms... It is beyond doubt that since the acquisition of the Dewannee the power formerly belonging to the Soubah of these provinces is totally, in fact, vested in the East India Company.</p>
+                </div>
+                <div class="document-info">
+                    <p><strong>Context:</strong> In this letter to the British Prime Minister, Robert Clive outlines his vision for British expansion in India following the Battle of Plassey and describes the weakness of the Nawab of Bengal, suggesting that Britain should take control of the region.</p>
+                </div>
+            </div>
+            
+            <div class="document-card">
+                <h4>Farman Granted to the East India Company by Emperor Farrukhsiyar (1717)</h4>
+                <div class="document-content">
+                    <p>To all the governors, mutsuddees, and other officers of the ports of Surat, Hughly, and other ports and places within the provinces of Guzerat, Bengal, and others, know ye...</p>
+                    
+                    <p>That the brave and distinguished English Company are well established in our royal favour, and as they have at a heavy expense, and with much trouble, brought into our dominions various articles of merchandise from Europe and other parts, and as they have also, for the good of our government and the benefit of our people, imported large quantities of bullion into our country...</p>
+                    
+                    <p>We have, therefore, of our especial grace and favour, granted to the said English Company, that they, their agents and factors, may for ever, freely and without molestation, carry on their trade in our dominions, and that they shall have liberty to rent, or hold in farm, any lands, districts, or villages, or other places, for the purpose of settling factories, or carrying on their trade, upon paying to the government the usual rents and assessments...</p>
+                    
+                    <p>And we do further grant unto them, that they shall be exempted from the payment of all duties and customs whatsoever, in all the ports and places of our dominions, for all goods imported or exported by them, upon paying a fixed sum of three thousand rupees per annum...</p>
+                </div>
+                <div class="document-info">
+                    <p><strong>Context:</strong> This farman (royal decree) granted extensive trading privileges to the British East India Company, including exemption from customs duties in Bengal. This gave the Company a significant advantage over Indian merchants and was a major step toward British economic dominance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container content-section" id="quiz">
+        <h2 class="section-title">Test Your Knowledge</h2>
+        
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h3>Colonial India Quiz</h3>
+                <p>How much do you know about India's colonial history?</p>
+            </div>
+            
+            <div class="quiz-question">
+                <p>1. What was India often called before British colonization due to its wealth?</p>
+            </div>
+            
+            <ul class="quiz-options">
+                <li data-correct="true">Golden Bird</li>
+                <li data-correct="false">Diamond Land</li>
+                <li data-correct="false">Silver Sparrow</li>
+                <li data-correct="false">Ruby Peacock</li>
+            </ul>
+            
+            <div class="quiz-question">
+                <p>2. Which European power first reached India by sea?</p>
+            </div>
+            
+            <ul class="quiz-options">
+                <li data-correct="true">Portuguese</li>
+                <li data-correct="false">British</li>
+                <li data-correct="false">Dutch</li>
+                <li data-correct="false">French</li>
+            </ul>
+            
+            <div class="quiz-question">
+                <p>3. Which battle marked the beginning of British political control in India?</p>
+            </div>
+            
+            <ul class="quiz-options">
+                <li data-correct="false">Battle of Panipat</li>
+                <li data-correct="true">Battle of Plassey</li>
+                <li data-correct="false">Battle of Buxar</li>
+                <li data-correct="false">Battle of Wandiwash</li>
+            </ul>
+            
+            <button class="btn" id="submit-quiz">Submit Answers</button>
+            
+            <div class="quiz-result" id="quiz-result">
+                <h3>Your Score: <span id="score">0</span>/3</h3>
+                <p id="score-message"></p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="container content-section">
+        <h2 class="section-title">Interactive Game</h2>
+        
+        <div class="game-container">
+            <h3>Match the Historical Events</h3>
+            <p>Flip the cards to match events with their dates</p>
+            
+            <div class="game-board" id="game-board">
+                <div class="game-card" data-value="1498">1498</div>
+                <div class="game-card" data-value="Vasco">Vasco da Gama</div>
+                <div class="game-card" data-value="1600">1600</div>
+                <div class="game-card" data-value="EIC">East India Co.</div>
+                <div class="game-card" data-value="1757">1757</div>
+                <div class="game-card" data-value="Plassey">Plassey</div>
+                <div class="game-card" data-value="1765">1765</div>
+                <div class="game-card" data-value="Diwani">Diwani Rights</div>
+            </div>
+            
+            <p id="game-message">Match the dates with the correct events!</p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Colonial India: From Golden Bird to British Rule</p>
+                <p>Educational Resource Based on Pearson History Book 3 for Class 8</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p>&copy; 2023 Colonial India History. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const overlay = document.getElementById('overlay');
+        
+        function toggleMobileMenu() {
+            mobileMenuBtn.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            overlay.classList.toggle('open');
+            document.body.style.overflow = document.body.style.overflow === 'hidden' ? '' : 'hidden';
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        overlay.addEventListener('click', toggleMobileMenu);
+        
+        // Close mobile menu when clicking on links
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMobileMenu);
+        });
+        
+        // Quiz functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Quiz code
+            const options = document.querySelectorAll('.quiz-options li');
+            const submitBtn = document.getElementById('submit-quiz');
+            const quizResult = document.getElementById('quiz-result');
+            const scoreElement = document.getElementById('score');
+            const scoreMessage = document.getElementById('score-message');
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentElement.children;
+                    for (let sibling of siblings) {
+                        sibling.classList.remove('selected');
+                    }
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                const questions = document.querySelectorAll('.quiz-options');
+                
+                questions.forEach(question => {
+                    const selected = question.querySelector('.selected');
+                    if (selected && selected.getAttribute('data-correct') === 'true') {
+                        score++;
+                    }
+                });
+                
+                scoreElement.textContent = score;
+                
+                // Set message based on score
+                if (score === 3) {
+                    scoreMessage.textContent = 'Excellent! You know your history well!';
+                } else if (score === 2) {
+                    scoreMessage.textContent = 'Good job! You know quite a bit about colonial India.';
+                } else if (score === 1) {
+                    scoreMessage.textContent = 'Not bad! Try learning more about this period.';
+                } else {
+                    scoreMessage.textContent = 'Keep studying! History is important to understand.';
+                }
+                
+                quizResult.style.display = 'block';
+            });
+            
+            // Game functionality
+            const gameCards = document.querySelectorAll('.game-card');
+            let hasFlippedCard = false;
+            let lockBoard = false;
+            let firstCard, secondCard;
+            let matchedPairs = 0;
+            
+            gameCards.forEach(card => {
+                card.addEventListener('click', flipCard);
+            });
+            
+            function flipCard() {
+                if (lockBoard) return;
+                if (this === firstCard) return;
+                
+                this.classList.add('flipped');
+                
+                if (!hasFlippedCard) {
+                    // First click
+                    hasFlippedCard = true;
+                    firstCard = this;
+                    return;
+                }
+                
+                // Second click
+                secondCard = this;
+                checkForMatch();
+            }
+            
+            function checkForMatch() {
+                let isMatch = false;
+                
+                // Check if the pair matches
+                if ((firstCard.dataset.value === '1498' && secondCard.dataset.value === 'Vasco') ||
+                    (firstCard.dataset.value === 'Vasco' && secondCard.dataset.value === '1498')) {
+                    isMatch = true;
+                } else if ((firstCard.dataset.value === '1600' && secondCard.dataset.value === 'EIC') ||
+                    (firstCard.dataset.value === 'EIC' && secondCard.dataset.value === '1600')) {
+                    isMatch = true;
+                } else if ((firstCard.dataset.value === '1757' && secondCard.dataset.value === 'Plassey') ||
+                    (firstCard.dataset.value === 'Plassey' && secondCard.dataset.value === '1757')) {
+                    isMatch = true;
+                } else if ((firstCard.dataset.value === '1765' && secondCard.dataset.value === 'Diwani') ||
+                    (firstCard.dataset.value === 'Diwani' && secondCard.dataset.value === '1765')) {
+                    isMatch = true;
+                }
+                
+                if (isMatch) {
+                    disableCards();
+                    matchedPairs++;
+                    
+                    if (matchedPairs === 4) {
+                        document.getElementById('game-message').textContent = 'Congratulations! You matched all pairs!';
+                    }
+                } else {
+                    unflipCards();
+                }
+            }
+            
+            function disableCards() {
+                firstCard.removeEventListener('click', flipCard);
+                secondCard.removeEventListener('click', flipCard);
+                resetBoard();
+            }
+            
+            function unflipCards() {
+                lockBoard = true;
+                
+                setTimeout(() => {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    resetBoard();
+                }, 1000);
+            }
+            
+            function resetBoard() {
+                [hasFlippedCard, lockBoard] = [false, false];
+                [firstCard, secondCard] = [null, null];
+            }
+            
+            // Shuffle game cards
+            function shuffleCards() {
+                gameCards.forEach(card => {
+                    let randomPos = Math.floor(Math.random() * 8);
+                    card.style.order = randomPos;
+                });
+            }
+            
+            shuffleCards();
+        });
+    </script>
+</body>
+</html>
